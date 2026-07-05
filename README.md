@@ -31,6 +31,7 @@
 - [Testing](#testing)
 - [Docker](#docker)
 - [Configuration](#configuration)
+- [Web Console](#web-console)
 - [Project Guidelines Coverage](#project-guidelines-coverage)
 - [License](#license)
 
@@ -272,6 +273,17 @@ All flags have environment-variable equivalents:
 | `--partition-span` | `ARROWLOG_PARTITION_SPAN` | `1000000` |
 | `--event-capacity` | `ARROWLOG_EVENT_CAPACITY` | `1024` |
 | `--log-json` | `ARROWLOG_LOG_JSON` | `false` |
+
+## Web Console
+
+A minimal React + Vite + TypeScript console lives in [`frontend/`](frontend/):
+live store statistics, a scalar-record ingest form, and an ad-hoc DataFusion SQL
+query box with a results table, all wired to the GraphQL API. See
+[`frontend/README.md`](frontend/README.md).
+
+```bash
+cd frontend && npm install && npm run dev   # proxies /graphql -> :8080
+```
 
 ## Project Guidelines Coverage
 

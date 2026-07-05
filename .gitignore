@@ -3,3 +3,9 @@
 *.pdb
 .env
 .DS_Store
+
+# Node (frontend)
+node_modules/
+frontend/dist/
+.yarn/
+*.log
