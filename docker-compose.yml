@@ -1,0 +1,29 @@
+services:
+  arrowlog:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: arrowlog:latest
+    container_name: arrowlog
+    ports:
+      - "8080:8080"
+    environment:
+      ARROWLOG_HOST: 0.0.0.0
+      ARROWLOG_PORT: 8080
+      ARROWLOG_LOG_JSON: 1
+    healthcheck:
+      test: ["CMD", "arrowlog-node", "--help"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: arrowlog-prometheus
+    profiles: ["monitoring"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - arrowlog

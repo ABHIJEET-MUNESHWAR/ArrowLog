@@ -1,0 +1,24 @@
+[package]
+name = "arrowlog-infra"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "ArrowLog adapters: Apache Arrow columnar store, DataFusion SQL executor, broadcast event bus."
+
+[dependencies]
+arrowlog-types = { workspace = true }
+arrowlog-core = { workspace = true }
+arrowlog-resilience = { workspace = true }
+datafusion = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+parking_lot = { workspace = true }
+tracing = { workspace = true }
+metrics = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

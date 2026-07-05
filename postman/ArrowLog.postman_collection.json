@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "ArrowLog",
+    "description": "GraphQL API for the ArrowLog columnar temporal query engine.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8080" }
+  ],
+  "item": [
+    {
+      "name": "Health - Live",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/health/live", "host": ["{{baseUrl}}"], "path": ["health", "live"] }
+      }
+    },
+    {
+      "name": "Health - Ready",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/health/ready", "host": ["{{baseUrl}}"], "path": ["health", "ready"] }
+      }
+    },
+    {
+      "name": "Metrics",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/metrics", "host": ["{{baseUrl}}"], "path": ["metrics"] }
+      }
+    },
+    {
+      "name": "Mutation - Ingest",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation($recs:[LogRecordInput!]!){ ingest(records:$recs){ appended newEntities } }\",\"variables\":{\"recs\":[{\"entityPath\":\"/robot/imu\",\"timeline\":\"log_time\",\"timePoint\":1,\"component\":\"accel_x\",\"scalar\":1.5},{\"entityPath\":\"/robot/state\",\"timeline\":\"log_time\",\"timePoint\":1,\"component\":\"status\",\"text\":\"active\"}]}}"
+        }
+      }
+    },
+    {
+      "name": "Query - Store Stats",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ storeStats { rows entities timelines partitions } }\"}"
+        }
+      }
+    },
+    {
+      "name": "Query - Range Query",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ rangeQuery(input:{ entityPath:\\\"/robot/imu\\\", timeline:\\\"log_time\\\", start:0, end:100 }){ timePoint component valueKind scalar } }\"}"
+        }
+      }
+    },
+    {
+      "name": "Query - Scalar Stats",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ scalarStats(entityPath:\\\"/robot/imu\\\", timeline:\\\"log_time\\\", component:\\\"accel_x\\\", start:0, end:1000){ count min max mean } }\"}"
+        }
+      }
+    },
+    {
+      "name": "Query - SQL (DataFusion)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/graphql", "host": ["{{baseUrl}}"], "path": ["graphql"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ sql(statement:\\\"SELECT component, COUNT(*) AS n FROM records GROUP BY component\\\"){ component } }\"}"
+        }
+      }
+    },
+    {
+      "name": "Subscription - Ingest Events (WS)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "ws://127.0.0.1:8080/graphql/ws", "host": ["ws://127.0.0.1:8080"], "path": ["graphql", "ws"] },
+        "description": "Connect via WebSocket with the graphql-transport-ws protocol and send: subscription { ingestEvents { kind count entityPath reason at } }"
+      }
+    }
+  ]
+}

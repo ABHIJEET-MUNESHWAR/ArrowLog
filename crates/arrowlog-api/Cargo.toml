@@ -1,0 +1,21 @@
+[package]
+name = "arrowlog-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "ArrowLog GraphQL API: ingest mutation, range/SQL queries, live event subscription."
+
+[dependencies]
+arrowlog-types = { workspace = true }
+arrowlog-core = { workspace = true }
+async-graphql = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tokio-stream = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+arrowlog-infra = { workspace = true }
+arrowlog-resilience = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
